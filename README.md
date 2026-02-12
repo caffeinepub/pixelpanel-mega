@@ -1,2 +1,3 @@
-# pixelpanel-mega
-Exported from Caffeine project: PixelPanel MEGA
+## PixelPanel MEGA
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

@@ -1,0 +1,351 @@
+{
+  "kind": "build_request",
+  "title": "PixelPanel MEGA (Web on Internet Computer): Cyberpunk Minecraft Server Control Panel UI + Motoko backend modules",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a PixelPanel MEGA frontend shell with a dark cyberpunk/glassmorphism theme matching the provided color palette (background #0a0e17, neon indigo→purple primary gradient, green success, red error, etc.) and consistent typography, spacing, card styling, shadows, and animations across the app.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "The app should have a modern, dark-themed cyberpunk UI with neon accents (indigo/purple primary, green for success, red for errors).",
+          "Theme: Dark cyberpunk with glassmorphism effects ... Background: #0a0e17 ... Primary: #6366f1 ... gradient to #8b5cf6 ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use the specified colors for background, cards, borders, text, and semantic states (success/error/warning/info).",
+        "Cards render with translucent backgrounds and a noticeable blur/glassmorphism effect.",
+        "Primary actions use an indigo→purple gradient and pressed/hover states (scale to 0.95 on press, lift on hover where applicable).",
+        "Toast notifications slide from the top; modals fade+scale in; skeleton loaders are used while data is loading."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create bottom navigation with 5 tabs and icons: Dashboard, Console, Players, Worlds/Files, More. Support responsive layouts: portrait uses bottom nav; landscape/tablet can switch to side navigation and multi-column grids.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Navigation: Bottom tab bar with 5 main sections: 1. Dashboard ... 5. More"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bottom tab bar shows 5 tabs with appropriate icons and labels.",
+        "Route changes preserve tab selection and browser refresh keeps the current tab.",
+        "On wider viewports, navigation adapts (side nav or persistent nav) and grids increase columns."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement authentication using Internet Identity and a role-based authorization layer in the app (admin vs. non-admin). Provide an admin-only section in Settings to grant/revoke roles to principals.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Database (SQLite): Tables required: users ... role ...",
+          "Default User: Username: admin ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in/out via Internet Identity.",
+        "Backend stores user profiles keyed by principal and includes a role field.",
+        "Non-admin users cannot access admin-only actions (e.g., server stop/kill, file delete, role management) and the UI hides/disables those controls.",
+        "Admin role management UI can promote/demote a principal and changes take effect immediately."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Motoko backend API that models a Minecraft server control surface (server status, lifecycle actions, command execution, logs, chat, players, worlds, plugins, backups, scheduled tasks, economy, rules/announcements, reports, audit log, settings). Use stable storage for persistence and expose query/update methods suitable for React Query polling.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "API Endpoints needed: ... /status, /start, /stop, /restart, /kill, /command ... /players/*, /worlds/*, /plugins/* ... /backup/*, /schedule/* ... /economy/*, /rules, /announcements, /reports, /audit-log, /settings/*, /properties/*"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods covering: status + start/stop/restart/kill; sendCommand; list/get logs; chat feed; player lists and moderation actions; worlds list and actions; plugin list and actions; backup list and create/restore/delete; scheduled task CRUD + toggle; economy balances + shop items + transactions; rules + announcements CRUD; reports CRUD + status updates; audit log listing; settings/properties get/set.",
+        "All persisted entities survive canister upgrade via stable structures.",
+        "All mutating calls append an audit-log record (timestamp, actor principal, action, details)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Dashboard tab: implement the header with PixelPanel MEGA title, connection/status indicator (pulsing dot), notification bell UI, and theme toggle UI. Add server control cards (START/STOP/RESTART + quick action chips: Force Kill, Maintenance Mode, Save World).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "DASHBOARD TAB ... Header ... status indicator (pulsing dot), notification bell, and theme toggle.",
+          "Server Control Cards: Large START/STOP/RESTART ... Quick action chips: Force Kill, Maintenance Mode, Save World"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays current server state and updates automatically via polling.",
+        "Start/Stop/Restart/Kill/Save actions call backend and show success/error toasts.",
+        "Maintenance mode is stored in backend settings and reflected in UI.",
+        "Controls are disabled appropriately based on server state (e.g., Start disabled when already running)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Dashboard tab: implement the 12-card statistics grid and disk-usage visualization. Stats must include: online players (with live list), TPS, CPU %, memory used/total, disk used/total, uptime, crash counter, peak players (today & all-time), restart count, world size, network transferred, active connections. Disk usage must render folder progress bars with green/yellow/red thresholds.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Statistics Grid (12 cards...) ...",
+          "Disk Usage Visualization: Horizontal progress bars for each folder ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 12 stats render as cards and update automatically via polling.",
+        "Online players card shows a list of currently online players and a total count.",
+        "Disk usage section shows multiple folder bars and colors change at <50% (green), 50–80% (yellow), >80% (red)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Dashboard tab: implement 4 performance charts (TPS line capped at 20, Memory area, CPU line, Player count bar) with animated drawing on load. Use backend-provided time series (or synthesized series) that updates over time.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Performance Charts (4 canvas charts): TPS History ... Memory Usage ... CPU Usage ... Player Count ...",
+          "Background Services: Performance monitoring (every 10s)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Four charts render with the specified chart types and colors.",
+        "TPS chart never displays values above 20 on the y-axis scale.",
+        "Charts animate on initial render and update as new points arrive.",
+        "Backend provides performance_history entries and frontend can request time ranges (at least: last 24h and last 1h)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Console tab: implement a terminal-style live log viewer with color-coded lines (errors red, warnings yellow, info blue, chat white), auto-scroll with tap-to-pause/resume, command input with Send button, last-50 command history dropdown, and quick command buttons (say, kick, ban, op, deop, whitelist, save-all, stop).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "CONSOLE TAB ... Live Console ... Color-coded lines ... Auto-scroll ... Tap to pause/resume ...",
+          "Command Input ... history (last 50 commands) ... Quick command buttons ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Console output updates automatically (polling) and preserves scroll position when auto-scroll is paused.",
+        "Sending a command calls backend, the command is recorded in history (max 50), and output includes an echoed command line.",
+        "Quick command buttons populate and/or send appropriate commands.",
+        "Clear console buffer action clears local buffer view and calls backend to mark a new session boundary (or clears stored logs if implemented)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Console tab: implement log search with a search bar, regex toggle (client-side), filters (All, Errors, Warnings, Chat, Commands), and highlighted matches with surrounding context. Provide export options: download console text as a file and copy-to-clipboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Log Search: Search bar with regex toggle ... Filter by ... Results highlighted with context",
+          "Export Options: Save console to file ... Clear console buffer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search works across currently loaded log lines and highlights matches.",
+        "Regex toggle changes interpretation of the search string.",
+        "Filter buttons restrict displayed lines appropriately.",
+        "Export downloads a .txt file containing visible (or selected) lines; copy-to-clipboard copies the same."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Players tab: implement online player cards with avatar placeholders (colored circles with initials), status (online/AFK), ping indicator, and actions (Kick, Ban, Message). Provide a player detail modal with key stats and admin quick actions (heal/feed/clear inventory/teleport/gamemode) as backend-modeled actions.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "PLAYERS TAB ... Player cards ... Swipe actions: Kick ... Ban ... Message ...",
+          "Player Detail Modal: Stats ... Quick actions ... Location coordinates ... Permission level indicator"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players list renders from backend data and supports refresh/pull-to-refresh.",
+        "Kick/Ban/Message actions call backend and append audit log entries.",
+        "Player detail modal opens from a player card and shows stats + available actions.",
+        "Search/filter/sort UI exists for at least: name search and filter Online/Banned/OP/Whitelisted."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Worlds/Files tab: implement world management list (cards with preview placeholder), active world indicator, and world actions (backup, rename, delete). Implement world controls UI for time/weather/difficulty and a set of gamerule toggles; actions must call backend methods that persist selected values.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "WORLDS & FILES TAB ... World cards ... Actions ...",
+          "World Controls: Time set ... Weather ... Difficulty ... Gamerules toggles ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "World list renders with size/created/last played fields when provided by backend.",
+        "Active world has a distinct visual indicator.",
+        "World control changes persist (refresh shows the saved values).",
+        "Destructive actions (delete) require confirmation modal."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Worlds/Files tab: implement a virtual file manager backed by Motoko storage (not device filesystem): folder tree navigation with breadcrumbs, file icons by type, open/view, create folder, rename, delete, and a text editor with syntax highlighting for YAML/JSON/Properties/TXT, line numbers, word wrap toggle, and a warning prompt for files larger than 5MB (do not load the entire file into the editor by default).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "File Manager: Folder tree navigation with breadcrumb ... Context menu ...",
+          "File Editor: Syntax highlighting ... Line numbers ... word wrap toggle ... Warning for files >5MB"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate a hierarchical directory tree stored in the canister.",
+        "Context menu actions (rename/delete) work and update the listing without a full page reload.",
+        "Editor supports at least JSON and YAML highlighting, shows line numbers, and can toggle word wrap.",
+        "For files >5MB, the UI shows a warning and requires explicit confirmation before opening; saving still works for smaller files."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "More tab: implement Plugins and Backups sections (as sub-pages or nested tabs). Plugins: list installed plugins with enable/disable and delete; Backups: list backups with type color coding and actions restore/download/delete; Create backup form with type selection and optional exclude patterns.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "PLUGINS SECTION ... Installed Plugins Grid ... Enable/disable ... Actions ...",
+          "BACKUPS SECTION ... Backup List ... Create Backup ... Exclude patterns ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Plugins list renders from backend and toggling enabled state persists.",
+        "Backups list renders from backend with manual/auto/world labels and colors.",
+        "Restore and delete require confirmation and create audit log entries.",
+        "Create backup produces a new backup record visible in the list."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "More tab: implement Scheduled Tasks CRUD (create/edit/delete/toggle) with task types (restart/backup/stop/save/broadcast/command), schedule input (support a simple human-readable interval selector at minimum), and display last run / next run fields.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "SCHEDULED TASKS ... Task List ... Create Task ... Type selector ... Schedule ... One-time or recurring toggle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Tasks can be created, toggled enabled/disabled, edited, and deleted.",
+        "Task list shows type, enabled state, last run, and next run values (next run can be computed/stored).",
+        "Executing a task (manual trigger for MVP) records an audit log entry and updates last run time."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement Rules & Announcements + Reports modules (MVP): Rules CRUD with categories and severity indicators; Announcements CRUD with type (info/warning/alert/event) and optional scheduled time; Reports submission with evidence attachment stored as canister asset/blob reference and admin workflow to mark resolved/dismissed.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "RULES & ANNOUNCEMENTS ... Add/Edit/Delete rules ... Announcements ... Schedule announcements for later",
+          "REPORTS SYSTEM ... Evidence upload (screenshots) ... Admin actions ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Rules can be created/edited/deleted and render with category + severity styling.",
+        "Announcements can be created with a type and optional scheduled time; list shows status (active/scheduled/expired based on timestamps).",
+        "Users can submit a report with description and an optional image attachment; admins can change status and the action is audited."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Implement Settings pages (MVP): server.properties editor UI with typed inputs (toggle/number/text) and categories, MOTD editor with & color code preview, and app settings (theme dark/light/auto, notification preferences placeholders, cache clear, export/import settings as JSON).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "SETTINGS ... Server Properties Editor ...",
+          "MOTD Editor ... Color code support ... preview",
+          "App Settings: Theme ... Cache clear ... Export/Import all settings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Properties editor displays properties grouped by category and saves changes to backend.",
+        "MOTD preview renders & color codes into styled text (at least common codes).",
+        "Theme setting persists and applies immediately across the UI.",
+        "Export produces a downloadable JSON file; import accepts a JSON file and restores settings after confirmation."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not attempt to generate an Android APK or any native Android/Termux integration; deliver as a web application on the Internet Computer using Motoko backend + React (TypeScript) frontend.",
+    "Do not use Flask, SQLite, or WebSockets; persist data in Motoko stable storage and implement near-real-time updates via polling (React Query refetch intervals).",
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui; compose using these components instead.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Creating or managing real directories under /storage/emulated/0/Download on an Android device.",
+    "Starting background Android services, showing Android notifications, widgets, biometric auth, or share sheet integration.",
+    "Directly controlling a real Minecraft server running on Termux (process control, parsing server.log from device storage, monitoring CPU/memory of the host).",
+    "Implementing full plugin marketplace integrations (SpigotMC/BukkitDev/Modrinth/Hangar APIs) beyond placeholder fields and basic records."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Cyberpunk glassmorphism app logo with neon indigo→purple glow on dark background (pixelpanel-mega-logo.dim_1024x1024.png)",
+      "Wide animated-style header/banner background with subtle neon gradient streaks and tech noise texture (dashboard-banner.dim_1600x500.png)",
+      "Set of 5 minimal neon-outline tab icons: home/terminal/users/folder/grid on transparent background (tab-icons-sprite.dim_1024x256.png)",
+      "World card placeholder thumbnail with abstract voxel landscape silhouette in neon accents (world-placeholder.dim_800x450.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

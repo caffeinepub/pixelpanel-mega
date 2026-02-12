@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build \"PixelPanel MEGA\": a self-contained Android APK optimized for Termux that runs a local Flask backend (localhost:8080) with a cyberpunk dark UI frontend to manage a Minecraft server (files, console, players, worlds, plugins, backups, scheduling, economy, rules/announcements, reports, analytics, settings), including first-launch folder creation and real-time updates.",
+  "architectural_notes": [
+    "APK runs a local Flask server on localhost:8080 with a WebView (or in-app browser) UI; backend should auto-start on app launch and gracefully stop on close.",
+    "Optimized for Termux environments; detect Termux presence on first launch and prompt if missing; manage Minecraft server files under /storage/emulated/0/Download/.",
+    "Use SQLite for persistent data (users/auth, audit log, performance history, tasks, economy, reports, etc.).",
+    "Use WebSocket for real-time console/chat/status updates; background services for monitoring (every 10s), scheduling, crash detection, notifications.",
+    "On first launch, create the specified folder structure: pixelpanel_mega/ (backend/templates/static, config, logs, cache) and mcserver_mega/ (plugins/worlds/backups/logs/scripts/etc.)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cyberpunk glassmorphism app logo with neon indigo→purple glow on dark background (pixelpanel-mega-logo.dim_1024x1024.png)\n- Wide animated-style header/banner background with subtle neon gradient streaks and tech noise texture (dashboard-banner.dim_1600x500.png)\n- Set of 5 minimal neon-outline tab icons: home/terminal/users/folder/grid on transparent background (tab-icons-sprite.dim_1024x256.png)\n- World card placeholder thumbnail with abstract voxel landscape silhouette in neon accents (world-placeholder.dim_800x450.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-pixelpanel-mega-frontend-shell-with-a-dark-cyberpunk-glassmorphism-theme-matching-the-provided-color-palette-background-0a0e17-neon-indigo-purple-primary-gradient-green-success-red-error-etc-and-consistent-typography-spacing-card-styling-shadows-and-animations-across-the-app",
+      "title": "Implement a PixelPanel MEGA frontend shell with a dark cyberpunk/glassmorphism theme matching the provided color palette (background #0a0e17, neon indigo→purple primary gradient, green success, red error, etc.) and consistent typography, spacing, card styling, shadows, and animations across the app.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-bottom-navigation-with-5-tabs-and-icons-dashboard-console-players-worlds-files-more-support-responsive-layouts-portrait-uses-bottom-nav-landscape-tablet-can-switch-to-side-navigation-and-multi-column-grids",
+      "title": "Create bottom navigation with 5 tabs and icons: Dashboard, Console, Players, Worlds/Files, More. Support responsive layouts: portrait uses bottom nav; landscape/tablet can switch to side navigation and multi-column grids.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-and-a-role-based-authorization-layer-in-the-app-admin-vs-non-admin-provide-an-admin-only-section-in-settings-to-grant-revoke-roles-to-principals",
+      "title": "Implement authentication using Internet Identity and a role-based authorization layer in the app (admin vs. non-admin). Provide an admin-only section in Settings to grant/revoke roles to principals.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-dashboard-tab-implement-the-header-with-pixelpanel-mega-title-connection-status-indicator-pulsing-dot-notification-bell-ui-and-theme-toggle-ui-add-server-control-cards-start-stop-restart-quick-action-chips-force-kill-maintenance-mode-save-world",
+      "title": "Dashboard tab: implement the header with PixelPanel MEGA title, connection/status indicator (pulsing dot), notification bell UI, and theme toggle UI. Add server control cards (START/STOP/RESTART + quick action chips: Force Kill, Maintenance Mode, Save World).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-dashboard-tab-implement-the-12-card-statistics-grid-and-disk-usage-visualization-stats-must-include-online-players-with-live-list-tps-cpu-memory-used-total-disk-used-total-uptime-crash-counter-peak-players-today-all-time-restart-count-world-size-network-transferred-active-connections-disk-usage-must-render-folder-progress-bars-with-green-yellow-red-thresholds",
+      "title": "Dashboard tab: implement the 12-card statistics grid and disk-usage visualization. Stats must include: online players (with live list), TPS, CPU %, memory used/total, disk used/total, uptime, crash counter, peak players (today & all-time), restart count, world size, network transferred, active connections. Disk usage must render folder progress bars with green/yellow/red thresholds.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-dashboard-tab-implement-4-performance-charts-tps-line-capped-at-20-memory-area-cpu-line-player-count-bar-with-animated-drawing-on-load-use-backend-provided-time-series-or-synthesized-series-that-updates-over-time",
+      "title": "Dashboard tab: implement 4 performance charts (TPS line capped at 20, Memory area, CPU line, Player count bar) with animated drawing on load. Use backend-provided time series (or synthesized series) that updates over time.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-console-tab-implement-a-terminal-style-live-log-viewer-with-color-coded-lines-errors-red-warnings-yellow-info-blue-chat-white-auto-scroll-with-tap-to-pause-resume-command-input-with-send-button-last-50-command-history-dropdown-and-quick-command-buttons-say-kick-ban-op-deop-whitelist-save-all-stop",
+      "title": "Console tab: implement a terminal-style live log viewer with color-coded lines (errors red, warnings yellow, info blue, chat white), auto-scroll with tap-to-pause/resume, command input with Send button, last-50 command history dropdown, and quick command buttons (say, kick, ban, op, deop, whitelist, save-all, stop).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-players-tab-implement-online-player-cards-with-avatar-placeholders-colored-circles-with-initials-status-online-afk-ping-indicator-and-actions-kick-ban-message-provide-a-player-detail-modal-with-key-stats-and-admin-quick-actions-heal-feed-clear-inventory-teleport-gamemode-as-backend-modeled-actions",
+      "title": "Players tab: implement online player cards with avatar placeholders (colored circles with initials), status (online/AFK), ping indicator, and actions (Kick, Ban, Message). Provide a player detail modal with key stats and admin quick actions (heal/feed/clear inventory/teleport/gamemode) as backend-modeled actions.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-worlds-files-tab-implement-world-management-list-cards-with-preview-placeholder-active-world-indicator-and-world-actions-backup-rename-delete-implement-world-controls-ui-for-time-weather-difficulty-and-a-set-of-gamerule-toggles-actions-must-call-backend-methods-that-persist-selected-values",
+      "title": "Worlds/Files tab: implement world management list (cards with preview placeholder), active world indicator, and world actions (backup, rename, delete). Implement world controls UI for time/weather/difficulty and a set of gamerule toggles; actions must call backend methods that persist selected values.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-more-tab-implement-plugins-and-backups-sections-as-sub-pages-or-nested-tabs-plugins-list-installed-plugins-with-enable-disable-and-delete-backups-list-backups-with-type-color-coding-and-actions-restore-download-delete-create-backup-form-with-type-selection-and-optional-exclude-patterns",
+      "title": "More tab: implement Plugins and Backups sections (as sub-pages or nested tabs). Plugins: list installed plugins with enable/disable and delete; Backups: list backups with type color coding and actions restore/download/delete; Create backup form with type selection and optional exclude patterns.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-more-tab-implement-scheduled-tasks-crud-create-edit-delete-toggle-with-task-types-restart-backup-stop-save-broadcast-command-schedule-input-support-a-simple-human-readable-interval-selector-at-minimum-and-display-last-run-next-run-fields",
+      "title": "More tab: implement Scheduled Tasks CRUD (create/edit/delete/toggle) with task types (restart/backup/stop/save/broadcast/command), schedule input (support a simple human-readable interval selector at minimum), and display last run / next run fields.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-rules-announcements-reports-modules-mvp-rules-crud-with-categories-and-severity-indicators-announcements-crud-with-type-info-warning-alert-event-and-optional-scheduled-time-reports-submission-with-evidence-attachment-stored-as-canister-asset-blob-reference-and-admin-workflow-to-mark-resolved-dismissed",
+      "title": "Implement Rules & Announcements + Reports modules (MVP): Rules CRUD with categories and severity indicators; Announcements CRUD with type (info/warning/alert/event) and optional scheduled time; Reports submission with evidence attachment stored as canister asset/blob reference and admin workflow to mark resolved/dismissed.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Android APK for Termux: first-launch setup (check Termux, create required directory structure in Downloads), start/stop local backend service, and provide modern cyberpunk UI shell with bottom navigation.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Local Flask backend on localhost:8080 with WebSocket real-time updates; core API endpoints for server lifecycle (status/start/stop/restart/kill), command execution, logs, and console streaming.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "SQLite database schema and auth: users/roles, audit log, performance history, scheduled tasks, economy/shop/transactions, reports, rules/announcements, player/world/server-related tables; default admin user with forced password change.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Dashboard + monitoring: status controls, 12-stat grid, performance charts, disk usage visualization, background monitoring every 10s, crash detection and optional auto-restart, notifications for key events.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Console + chat UX: live terminal output with color coding, command input/history/quick commands, log search with filters/regex, export/share/clear; live chat feed and moderation actions.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Players management: online/offline search/filter/sort; whitelist/ops/bans/mutes; player detail modal with stats and quick actions (kick/ban/message/teleport/gamemode/etc.).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Worlds & file manager: world cards and controls (time/weather/difficulty/gamerules), world backup/switch/rename/delete; file browser with edit/rename/copy/move/delete/zip/upload/download and syntax-highlighting editor w/ large-file warning.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Plugins management: installed plugins grid with enable/disable/config/delete/update; plugin browser/search/categories; install via download/upload, monitor Downloads for .jar, dependency checking.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Backups + trash/recovery: manual/auto/world backups, restore/download/delete, exclude patterns, auto-backup scheduling/retention, deleted items recovery with optional auto-empty after 30 days.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Scheduled tasks system: create/edit/delete/toggle tasks (restart/backup/stop/save/broadcast/command) with cron/human schedules, last/next run tracking and execution.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Economy + shop: player balances/bank, admin add/remove/pay, transaction history; shop categories and items with pricing/stock management; economy settings (starting balance, interest, limits, logging).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Rules/announcements/reports/analytics: CRUD rules and announcements (including scheduling + push notifications), player reports w/ evidence upload and admin workflow, analytics dashboards and exportable audit logs (CSV/PDF).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Settings: server.properties editor (typed inputs, categories, import/export/reset), MOTD editor with color preview, JVM argument presets/custom validation, security (password, session timeout, IP whitelist, optional 2FA, login history), app settings (theme/language/notifications/data usage/cache/export-import).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Android integrations: permissions (storage/internet/foreground service/notifications), share sheet, file/photo pickers, optional biometric auth, widgets (1x1/2x1/4x1), configurable notifications, animations/responsive layout/accessibility options.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Build a Motoko backend API that models a Minecraft server control surface (server status, lifecycle actions, command execution, logs, chat, players, worlds, plugins, backups, scheduled tasks, economy, rules/announcements, reports, audit log, settings). Use stable storage for persistence and expose query/update methods suitable for React Query polling.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Console tab: implement log search with a search bar, regex toggle (client-side), filters (All, Errors, Warnings, Chat, Commands), and highlighted matches with surrounding context. Provide export options: download console text as a file and copy-to-clipboard.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Worlds/Files tab: implement a virtual file manager backed by Motoko storage (not device filesystem): folder tree navigation with breadcrumbs, file icons by type, open/view, create folder, rename, delete, and a text editor with syntax highlighting for YAML/JSON/Properties/TXT, line numbers, word wrap toggle, and a warning prompt for files larger than 5MB (do not load the entire file into the editor by default).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Implement Settings pages (MVP): server.properties editor UI with typed inputs (toggle/number/text) and categories, MOTD editor with & color code preview, and app settings (theme dark/light/auto, notification preferences placeholders, cache clear, export/import settings as JSON).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "PixelPanel MEGA",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

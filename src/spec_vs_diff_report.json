@@ -1,0 +1,135 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T04:04:16.621Z",
+  "summary": "The diff adds a cyberpunk-themed React shell with TanStack Router navigation (bottom tabs + side nav), an Internet Identity auth gate + profile setup dialog, React Query polling hooks, and partial Dashboard + Console UI. A Motoko backend main.mo is added with many domain model types and authorization/storage mixins, but persistence/audit log/stable-storage guarantees and complete API coverage cannot be confirmed from the truncated backend diff. Several acceptance-criteria details (regex search/highlighting, console clear, disk usage from backend, performance history ranges, custom tab icon assets, admin role management UI, file manager/editor) are not evidenced in the provided diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Use the provided 5 tab icons (home/terminal/users/folder/grid) for the bottom navigation tabs.",
+      "reason": "BottomTabs uses lucide-react icons instead of the required provided icon sprite asset.",
+      "evidence": [
+        "frontend/src/components/navigation/BottomTabs.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Provide an admin-only section in Settings to grant/revoke roles to principals; backend stores user profiles keyed by principal and includes a role field; non-admin cannot access admin-only actions.",
+      "reason": "Frontend shows admin gating checks (useIsCallerAdmin) but no Settings role-management UI is evidenced, and backend UserProfile type shown does not include a role field (only name/email/notificationPreferences).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Persist all entities via stable structures across upgrades and append an audit-log record for all mutating calls; expose full API surface including economy, chat feed, audit log listing, etc.",
+      "reason": "backend/main.mo shows in-memory Maps/Lists for many entities but the diff is truncated before showing stable storage declarations, audit log structures, and the full set of required methods (economy, chat feed, audit log listing, etc.).",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Disk usage visualization should reflect backend-provided data and render folder progress bars with thresholds.",
+      "reason": "DiskUsageBars renders folder usage from a hardcoded array (Worlds/Backups/Plugins/Logs/Cache) rather than using backend-provided folder usage values.",
+      "evidence": [
+        "frontend/src/pages/dashboard/DiskUsageBars.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Backend provides performance_history entries and frontend can request time ranges (at least last 24h and last 1h); charts update over time and animate on initial render.",
+      "reason": "PerformanceCharts synthesizes history client-side from the polled stats and does not show any time-range selection or backend time-series querying (1h/24h). Animation-on-load is not clearly implemented beyond drawing to canvas.",
+      "evidence": [
+        "frontend/src/pages/dashboard/PerformanceCharts.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Console tab includes auto-scroll tap-to-pause/resume control, last-50 command history dropdown, quick command buttons, and clear console buffer action that also calls backend to mark a new session boundary (or clears stored logs).",
+      "reason": "ConsolePage shows auto-scroll state and command history is fetched, but the UI controls for pause/resume, history dropdown behavior, quick-command buttons, and clear-buffer behavior are not evidenced in the provided truncated file portion.",
+      "evidence": [
+        "frontend/src/pages/console/ConsolePage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Console log search supports regex toggle, filters (All/Errors/Warnings/Chat/Commands), highlighted matches with context, and export/copy of visible lines.",
+      "reason": "Search is implemented as a simple case-insensitive substring match and there is no regex toggle nor match highlighting/context. Filter UI is partially present but not fully evidenced due to truncation. Export/copy are present.",
+      "evidence": [
+        "frontend/src/pages/console/ConsolePage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Worlds/Files tab must include a virtual file manager with folder tree, breadcrumbs, file operations, and a text editor with YAML/JSON/Properties/TXT syntax highlighting, line numbers, word wrap toggle, and >5MB warning flow.",
+      "reason": "No file-manager/editor implementation is evidenced in the provided diff summary (WorldsFilesPage implementation is not shown).",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Settings pages include admin role management, server.properties editor with typed inputs and categories, MOTD editor with & color code preview, theme/app settings export/import JSON with confirmation.",
+      "reason": "SettingsPage exists as a route, but no Settings UI implementation (properties editor, MOTD preview, export/import, role management) is evidenced in the provided diff summary.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/SideNav.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Caffeine.ai referral footer with a heart emoji and hostname-based UTM link in SideNav.",
+      "reason": "Not requested by the BuildRequest, and introduces extra branding/telemetry-style outbound link content.",
+      "evidence": [
+        "frontend/src/components/navigation/SideNav.tsx"
+      ]
+    },
+    {
+      "description": "Use of a secret URL parameter (caffeineAdminToken) to initialize backend access control.",
+      "reason": "BuildRequest specifies Internet Identity + role-based auth; a hidden URL token initialization mechanism is not requested.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.64,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/navigation/BottomTabs.tsx",
+    "frontend/src/components/navigation/SideNav.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/console/ConsolePage.tsx",
+    "frontend/src/pages/dashboard/DashboardHeader.tsx",
+    "frontend/src/pages/dashboard/DashboardPage.tsx",
+    "frontend/src/pages/dashboard/DiskUsageBars.tsx",
+    "frontend/src/pages/dashboard/PerformanceCharts.tsx",
+    "frontend/src/pages/dashboard/ServerControlCards.tsx",
+    "frontend/src/pages/dashboard/StatsGrid.tsx",
+    "frontend/src/pages/more/BackupsPage.tsx",
+    "frontend/src/pages/more/MorePage.tsx",
+    "frontend/src/pages/more/PluginsPage.tsx",
+    "frontend/src/pages/more/ReportsPage.tsx",
+    "frontend/src/pages/more/RulesAnnouncementsPage.tsx",
+    "frontend/src/pages/more/ScheduledTasksPage.tsx",
+    "frontend/src/pages/players/PlayersPage.tsx",
+    "frontend/src/pages/settings/SettingsPage.tsx",
+    "frontend/src/pages/worlds/WorldsFilesPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

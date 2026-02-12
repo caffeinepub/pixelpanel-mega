@@ -1,0 +1,523 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "PixelPanel MEGA — Frontend (React + Tailwind) Cyberpunk Control Panel UI",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Establish a consistent dark cyberpunk/glassmorphism theme (palette, typography, cards, shadows, animations, toasts/modals/skeletons).",
+      "acceptanceCriteria": [
+        "All pages use the specified colors for background, cards, borders, text, and semantic states (success/error/warning/info).",
+        "Cards render with translucent backgrounds and a noticeable blur/glassmorphism effect.",
+        "Primary actions use an indigo→purple gradient and pressed/hover states (scale to 0.95 on press, lift on hover where applicable).",
+        "Toast notifications slide from the top; modals fade+scale in; skeleton loaders are used while data is loading."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles: set background (#0a0e17), cyberpunk neon gradient tokens, semantic colors (success green, error red), glassmorphism card utilities (translucency + blur), consistent typography/spacing defaults, and global animations (toast slide-from-top, modal fade+scale, skeleton shimmer)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens to support PixelPanel MEGA cyberpunk styling (e.g., neon gradient helpers, shadows/glow, animation keyframes) while keeping CSS-variable-driven colors consistent with shadcn/ui."
+        },
+        {
+          "path": "frontend/src/components/ui/README.md",
+          "operation": "create",
+          "description": "Add a short project-local note stating that shadcn/ui components under frontend/src/components/ui must not be edited; styling should be applied via Tailwind classes, CSS variables, and wrapper components."
+        },
+        {
+          "path": "frontend/src/components/feedback/AppToaster.tsx",
+          "operation": "create",
+          "description": "Add a toaster host wrapper that uses the existing shadcn-ui toast/toaster components to display top-sliding notifications. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/Skeletons.tsx",
+          "operation": "create",
+          "description": "Create reusable skeleton loader components (cards/rows/charts) matching the cyberpunk theme for loading states across tabs. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement responsive navigation: 5-tab bottom nav (Dashboard/Console/Players/Worlds-Files/More) with adaptive side nav and responsive grids.",
+      "acceptanceCriteria": [
+        "Bottom tab bar shows 5 tabs with appropriate icons and labels.",
+        "Route changes preserve tab selection and browser refresh keeps the current tab.",
+        "On wider viewports, navigation adapts (side nav or persistent nav) and grids increase columns."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell with routing and layout: register 5 primary tab routes and nested routes for More/Settings sections; render bottom tabs on small viewports and side navigation on larger viewports."
+        },
+        {
+          "path": "frontend/src/components/navigation/BottomTabs.tsx",
+          "operation": "create",
+          "description": "Implement the 5-tab bottom navigation (Dashboard, Console, Players, Worlds/Files, More) using the provided tab icon sprite asset; ensure active state matches current route. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/navigation/SideNav.tsx",
+          "operation": "create",
+          "description": "Implement a responsive side navigation variant for wider viewports with the same 5 sections and active-route highlighting. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/tab-icons-sprite.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add the generated tab icon sprite as a static asset at the exact required path for navigation icon rendering."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add Internet Identity sign-in/out, role-aware UI gating (admin vs non-admin), and an admin-only role management section in Settings.",
+      "acceptanceCriteria": [
+        "Users can sign in/out via Internet Identity.",
+        "Backend stores user profiles keyed by principal and includes a role field.",
+        "Non-admin users cannot access admin-only actions (e.g., server stop/kill, file delete, role management) and the UI hides/disables those controls.",
+        "Admin role management UI can promote/demote a principal and changes take effect immediately."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an authentication gate that requires Internet Identity login before showing app data; on logout, clear React Query cache and return to a signed-out screen per the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup (ask for display name) using backend getCallerUserProfile/saveCallerUserProfile and avoid modal flash using the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAuthz.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for role/auth state (authenticate, getCallerUserRole, isCallerAdmin, getCallerUserProfile) and helper utilities for admin gating in the UI."
+        },
+        {
+          "path": "frontend/src/pages/settings/AdminRoleManagementSection.tsx",
+          "operation": "create",
+          "description": "Add an admin-only Settings section to grant/revoke roles to principals using assignCallerUserRole; hide/disable the entire section for non-admin users and show an Access Denied view when deep-linked. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/settings/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create the Settings page container and wire in the admin-only role management section (visible only when caller is admin), plus other settings sections required by REQ-16."
+        },
+        {
+          "path": "frontend/src/components/auth/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Add a reusable Access Denied screen used when non-admin users navigate to admin-only routes/sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Dashboard header and server control cards with polling, quick actions, toasts, and maintenance mode UI.",
+      "acceptanceCriteria": [
+        "Dashboard displays current server state and updates automatically via polling.",
+        "Start/Stop/Restart/Kill/Save actions call backend and show success/error toasts.",
+        "Maintenance mode is stored in backend settings and reflected in UI.",
+        "Controls are disabled appropriately based on server state (e.g., Start disabled when already running)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/dashboard/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Implement Dashboard page structure: header (title, status indicator, notification bell UI, theme toggle), banner background, and server control cards with disabled states based on server state; poll server state/stats via React Query refetch intervals."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/DashboardHeader.tsx",
+          "operation": "create",
+          "description": "Build the header UI (PixelPanel MEGA title, pulsing status dot, notification bell placeholder, theme toggle) styled to the cyberpunk theme; wire to auth/profile name display where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/ServerControlCards.tsx",
+          "operation": "create",
+          "description": "Implement START/STOP/RESTART primary actions and quick action chips (Force Kill, Maintenance Mode, Save World) calling backend functions and showing toasts; hide/disable admin-only actions for non-admins. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useServer.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for server state, server stats, and control mutations (start/stop/restart/forceKill/saveWorld/setMaintenanceMode) with polling and toast-friendly error handling."
+        },
+        {
+          "path": "frontend/public/assets/generated/dashboard-banner.dim_1600x500.png",
+          "operation": "create",
+          "description": "Add the generated dashboard banner background image as a static asset at the exact required path and wire it into the Dashboard header/banner."
+        },
+        {
+          "path": "frontend/public/assets/generated/pixelpanel-mega-logo.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated PixelPanel MEGA logo as a static asset at the exact required path and wire it into the app shell/header."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Dashboard statistics grid (12 cards) with live updates and disk usage visualization thresholds.",
+      "acceptanceCriteria": [
+        "All 12 stats render as cards and update automatically via polling.",
+        "Online players card shows a list of currently online players and a total count.",
+        "Disk usage section shows multiple folder bars and colors change at <50% (green), 50–80% (yellow), >80% (red)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/dashboard/StatsGrid.tsx",
+          "operation": "create",
+          "description": "Implement the 12-card stats grid (online players list+count, TPS, CPU %, memory used/total, disk used/total, uptime, crash counter, peak players today/all-time, restart count, world size, network transferred, active connections) using polled server stats and responsive multi-column layout."
+        },
+        {
+          "path": "frontend/src/pages/dashboard/DiskUsageBars.tsx",
+          "operation": "create",
+          "description": "Render disk-usage folder progress bars with green/yellow/red thresholds based on percentage; ensure styling matches glassmorphism cards. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePlayers.ts",
+          "operation": "create",
+          "description": "Add a players polling hook used by the Dashboard online players card (and shared with Players tab), with query caching and loading skeleton support."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Dashboard performance charts (TPS, Memory, CPU, Player count) with animation and periodic updates; TPS capped at 20.",
+      "acceptanceCriteria": [
+        "Four charts render with the specified chart types and colors.",
+        "TPS chart never displays values above 20 on the y-axis scale.",
+        "Charts animate on initial render and update as new points arrive.",
+        "Backend provides performance_history entries and frontend can request time ranges (at least: last 24h and last 1h)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/dashboard/PerformanceCharts.tsx",
+          "operation": "create",
+          "description": "Create the 4-chart section: TPS line (cap at 20), Memory area, CPU line, Player count bar; animate drawing on initial render and update as new points arrive (use backend series if available; otherwise synthesize from polled stats for MVP)."
+        },
+        {
+          "path": "frontend/src/components/charts/CanvasChart.tsx",
+          "operation": "create",
+          "description": "Implement a lightweight reusable canvas chart renderer (line/area/bar) with animated draw-in and theme-aware colors for the cyberpunk UI."
+        },
+        {
+          "path": "frontend/src/hooks/usePerformance.ts",
+          "operation": "create",
+          "description": "Add hooks to manage time range selection (last 1h/24h) and periodic updates of chart series, integrating with React Query polling and avoiding unnecessary re-renders."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Console tab: terminal-style live log viewer with color-coded lines, auto-scroll pause/resume, command input + history, quick commands, and clear buffer action.",
+      "acceptanceCriteria": [
+        "Console output updates automatically (polling) and preserves scroll position when auto-scroll is paused.",
+        "Sending a command calls backend, the command is recorded in history (max 50), and output includes an echoed command line.",
+        "Quick command buttons populate and/or send appropriate commands.",
+        "Clear console buffer action clears local buffer view and calls backend to mark a new session boundary (or clears stored logs if implemented)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/console/ConsolePage.tsx",
+          "operation": "create",
+          "description": "Implement Console tab page: terminal viewer, pause/resume auto-scroll, command composer, history dropdown (last 50), quick command buttons, and clear buffer action; wire React Query polling for logs."
+        },
+        {
+          "path": "frontend/src/pages/console/TerminalLogViewer.tsx",
+          "operation": "create",
+          "description": "Create terminal-like log viewer with color-coded lines by log type (error red, warning yellow, info blue, chat white), virtualization/lightweight rendering, and correct auto-scroll pause behavior."
+        },
+        {
+          "path": "frontend/src/pages/console/CommandComposer.tsx",
+          "operation": "create",
+          "description": "Implement command input with Send button, quick commands (say/kick/ban/op/deop/whitelist/save-all/stop), and history dropdown; disable admin-only commands for non-admins. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useConsole.ts",
+          "operation": "create",
+          "description": "Add hooks for console log polling (getConsoleLog), incremental fetching (fromId), command execution mutation (executeCommand), and history retrieval (getCommandHistory) limited to last 50."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Console tab: client-side log search (regex + filters), highlighted matches with context, and export/copy options.",
+      "acceptanceCriteria": [
+        "Search works across currently loaded log lines and highlights matches.",
+        "Regex toggle changes interpretation of the search string.",
+        "Filter buttons restrict displayed lines appropriately.",
+        "Export downloads a .txt file containing visible (or selected) lines; copy-to-clipboard copies the same."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/console/ConsoleSearchAndExport.tsx",
+          "operation": "create",
+          "description": "Add search bar with regex toggle, filter chips (All/Errors/Warnings/Chat/Commands), highlighted matches with surrounding context, and export controls (download .txt and copy-to-clipboard). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/logSearch.ts",
+          "operation": "create",
+          "description": "Implement client-side log filtering, regex/plain search, match highlighting metadata, and context window extraction for displaying results without losing terminal styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Players tab: online player cards with avatars/indicators/actions, player detail modal, and basic search/filter/sort UI.",
+      "acceptanceCriteria": [
+        "Players list renders from backend data and supports refresh/pull-to-refresh.",
+        "Kick/Ban/Message actions call backend and append audit log entries.",
+        "Player detail modal opens from a player card and shows stats + available actions.",
+        "Search/filter/sort UI exists for at least: name search and filter Online/Banned/OP/Whitelisted."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/players/PlayersPage.tsx",
+          "operation": "create",
+          "description": "Implement Players tab: player cards grid/list with responsive layout, refresh action, name search, and basic filter UI (Online/Banned/OP/Whitelisted as available in backend model)."
+        },
+        {
+          "path": "frontend/src/pages/players/PlayerCard.tsx",
+          "operation": "create",
+          "description": "Create player card UI: avatar placeholder (colored circle with initials), status (online/AFK), ping indicator, and action buttons (Kick/Ban/Message) with admin-only gating. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/players/PlayerDetailModal.tsx",
+          "operation": "create",
+          "description": "Implement player detail modal showing key stats and admin quick actions (heal/feed/clear inventory/teleport/gamemode) wired to backend calls; include modal transitions per theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePlayerActions.ts",
+          "operation": "create",
+          "description": "Add React Query mutations for kick/ban/message/heal/feed/clearInventory/teleport/setGamemode and integrate toast success/error handling and admin gating checks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Worlds/Files tab: world list with active indicator and actions; world controls (time/weather/difficulty) and gamerule toggles persisted to backend with confirmation for destructive actions.",
+      "acceptanceCriteria": [
+        "World list renders with size/created/last played fields when provided by backend.",
+        "Active world has a distinct visual indicator.",
+        "World control changes persist (refresh shows the saved values).",
+        "Destructive actions (delete) require confirmation modal."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/worlds/WorldsFilesPage.tsx",
+          "operation": "create",
+          "description": "Create Worlds/Files tab page with a world management section and file manager section; responsive layout switches to multi-column on wide viewports."
+        },
+        {
+          "path": "frontend/src/pages/worlds/WorldCard.tsx",
+          "operation": "create",
+          "description": "Implement world cards with preview placeholder, active world indicator, and actions (backup/rename/delete) with confirmation modal for delete and admin-only gating for destructive actions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/worlds/WorldControlsPanel.tsx",
+          "operation": "create",
+          "description": "Implement world controls UI (time/weather/difficulty) and gamerule toggles; read initial settings from backend and persist changes via updateWorldSettings with optimistic UI where safe."
+        },
+        {
+          "path": "frontend/src/hooks/useWorlds.ts",
+          "operation": "create",
+          "description": "Add hooks for listing worlds, fetching world settings, and mutations for backup/rename/delete and settings updates; include loading skeletons and confirmation flows."
+        },
+        {
+          "path": "frontend/public/assets/generated/world-placeholder.dim_800x450.png",
+          "operation": "create",
+          "description": "Add the generated world placeholder thumbnail as a static asset at the exact required path and wire it into world card previews."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Worlds/Files tab: canister-backed virtual file manager with navigation, CRUD actions, and a text editor with syntax highlighting, line numbers, word wrap toggle, and >5MB warning behavior.",
+      "acceptanceCriteria": [
+        "Users can navigate a hierarchical directory tree stored in the canister.",
+        "Context menu actions (rename/delete) work and update the listing without a full page reload.",
+        "Editor supports at least JSON and YAML highlighting, shows line numbers, and can toggle word wrap.",
+        "For files >5MB, the UI shows a warning and requires explicit confirmation before opening; saving still works for smaller files."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/files/FileManager.tsx",
+          "operation": "create",
+          "description": "Implement a virtual file manager UI: folder navigation with breadcrumbs, file list with type icons, open/view, create folder, rename, delete, and state updates without full reload; gate destructive actions for non-admins."
+        },
+        {
+          "path": "frontend/src/pages/files/FileBreadcrumbs.tsx",
+          "operation": "create",
+          "description": "Add breadcrumb navigation component for the current folder path with cyberpunk styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/files/FileContextMenu.tsx",
+          "operation": "create",
+          "description": "Implement a context menu (rename/delete) for files/folders using existing shadcn/ui primitives; ensure actions update the listing via query invalidation rather than full reload. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/files/TextFileEditor.tsx",
+          "operation": "create",
+          "description": "Create a text editor with line numbers, word wrap toggle, and basic syntax highlighting modes for YAML/JSON/Properties/TXT; enforce >5MB warning prompt and avoid loading entire content by default (show warning + require explicit load)."
+        },
+        {
+          "path": "frontend/src/hooks/useFiles.ts",
+          "operation": "create",
+          "description": "Add hooks for listing/reading/writing/renaming/deleting and creating folders via backend methods; include cache invalidation and optimistic updates where appropriate."
+        },
+        {
+          "path": "frontend/src/utils/fileTypes.ts",
+          "operation": "create",
+          "description": "Add utilities to infer file type from extension (yaml/yml/json/properties/txt/other) and map to icon/style and editor mode."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "More tab: add Plugins and Backups sections (nested pages) with lists, actions, confirmations, and create-backup form.",
+      "acceptanceCriteria": [
+        "Plugins list renders from backend and toggling enabled state persists.",
+        "Backups list renders from backend with manual/auto/world labels and colors.",
+        "Restore and delete require confirmation and create audit log entries.",
+        "Create backup produces a new backup record visible in the list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/more/MorePage.tsx",
+          "operation": "create",
+          "description": "Implement More tab landing page with navigation to nested sections (Plugins, Backups, Scheduled Tasks, Rules & Announcements, Reports, Settings) without adding unrelated top-level routes."
+        },
+        {
+          "path": "frontend/src/pages/more/PluginsPage.tsx",
+          "operation": "create",
+          "description": "Create Plugins section: list installed plugins, enable/disable toggle, and delete action with confirmation; gate delete for non-admins. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/more/BackupsPage.tsx",
+          "operation": "create",
+          "description": "Create Backups section: list backups with type color-coding, actions (restore/download/delete) with confirmation for restore/delete and admin gating for destructive actions; include Create Backup form."
+        },
+        {
+          "path": "frontend/src/pages/more/CreateBackupForm.tsx",
+          "operation": "create",
+          "description": "Implement create backup form with type selection and optional exclude patterns; submit to backend and refresh list with success/error toasts. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePluginsAndBackups.ts",
+          "operation": "create",
+          "description": "Add hooks for plugins and backups queries/mutations (list, toggle, delete; list, create, restore, delete) with confirmation helpers and toast messaging."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "More tab: Scheduled Tasks CRUD (create/edit/delete/toggle) with task types, schedule input, and last/next run display.",
+      "acceptanceCriteria": [
+        "Tasks can be created, toggled enabled/disabled, edited, and deleted.",
+        "Task list shows type, enabled state, last run, and next run values (next run can be computed/stored).",
+        "Executing a task (manual trigger for MVP) records an audit log entry and updates last run time."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/more/ScheduledTasksPage.tsx",
+          "operation": "create",
+          "description": "Implement Scheduled Tasks page: list tasks, toggle enabled, create/edit/delete flows, and show last run/next run fields; include manual trigger control for MVP with admin gating where appropriate."
+        },
+        {
+          "path": "frontend/src/pages/more/ScheduledTaskEditorDialog.tsx",
+          "operation": "create",
+          "description": "Add create/edit dialog with task type selector (restart/backup/stop/save/broadcast/command), simple human-readable interval selector at minimum, and optional command input for command tasks. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useScheduledTasks.ts",
+          "operation": "create",
+          "description": "Add hooks for scheduled task CRUD and toggle using backend functions; manage query invalidation so changes reflect immediately in the list."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement Rules & Announcements CRUD and Reports submission/admin workflow with optional image evidence attachment reference.",
+      "acceptanceCriteria": [
+        "Rules can be created/edited/deleted and render with category + severity styling.",
+        "Announcements can be created with a type and optional scheduled time; list shows status (active/scheduled/expired based on timestamps).",
+        "Users can submit a report with description and an optional image attachment; admins can change status and the action is audited."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/more/RulesAnnouncementsPage.tsx",
+          "operation": "create",
+          "description": "Create Rules & Announcements MVP page with list + create/edit/delete flows; render rule severity indicators and announcement type styling; compute status (active/scheduled/expired) from timestamps."
+        },
+        {
+          "path": "frontend/src/pages/more/ReportsPage.tsx",
+          "operation": "create",
+          "description": "Create Reports page: allow users to submit a report with optional image evidence; show 'My Reports' listing for non-admins and a full listing/admin actions for admins."
+        },
+        {
+          "path": "frontend/src/pages/more/RuleEditorDialog.tsx",
+          "operation": "create",
+          "description": "Add rule editor modal (create/edit) with category and severity inputs, validation, and delete confirmation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/more/AnnouncementEditorDialog.tsx",
+          "operation": "create",
+          "description": "Add announcement editor modal (create/edit) with type selector and optional scheduled time; ensure UI uses English labels and matches theme animations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/more/ReportSubmissionForm.tsx",
+          "operation": "create",
+          "description": "Implement report submission form with optional image attachment; use blob-storage ExternalBlob flow for uploading/handling evidence references and show upload progress. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useRulesAnnouncementsReports.ts",
+          "operation": "create",
+          "description": "Add hooks for rules/announcements CRUD and reports submit/list/status update; include admin gating and toast-based error handling for authorization failures."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Settings MVP: server.properties typed editor with categories; MOTD editor with & color preview; app settings (theme, placeholders, cache clear, export/import JSON).",
+      "acceptanceCriteria": [
+        "Properties editor displays properties grouped by category and saves changes to backend.",
+        "MOTD preview renders & color codes into styled text (at least common codes).",
+        "Theme setting persists and applies immediately across the UI.",
+        "Export produces a downloadable JSON file; import accepts a JSON file and restores settings after confirmation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/settings/ServerPropertiesEditor.tsx",
+          "operation": "create",
+          "description": "Implement server.properties editor UI: grouped by category, typed inputs (toggle/number/text where inferable), and save actions calling backend updateServerProperty; show skeletons while loading."
+        },
+        {
+          "path": "frontend/src/pages/settings/MotdEditor.tsx",
+          "operation": "create",
+          "description": "Create MOTD editor with live preview that renders common '&' color codes into styled text; save via backend updateMotd and load via getMotd."
+        },
+        {
+          "path": "frontend/src/pages/settings/AppSettingsSection.tsx",
+          "operation": "create",
+          "description": "Implement app settings: theme selector (dark/light/auto) persisted locally and applied immediately, notification preferences placeholders, cache clear action, and export/import settings JSON with confirmation modal. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSettings.ts",
+          "operation": "create",
+          "description": "Add hooks for loading/saving server properties, MOTD, clearCache, exportSettings, and importSettings; ensure import uses confirmation and handles JSON errors gracefully."
+        },
+        {
+          "path": "frontend/src/utils/theme.ts",
+          "operation": "create",
+          "description": "Implement theme persistence (dark/light/auto) and application to document class; integrate with the Dashboard header theme toggle and Settings app theme selector."
+        },
+        {
+          "path": "frontend/src/utils/downloads.ts",
+          "operation": "create",
+          "description": "Add utilities for downloading text/JSON as files and safe clipboard copy used by export features (console export and settings export)."
+        }
+      ]
+    }
+  ]
+}

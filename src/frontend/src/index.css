@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        /* Cyberpunk light theme (fallback) */
+        --background: 0.98 0 0;
+        --foreground: 0.15 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.15 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0 0;
+        --primary: 0.55 0.18 264;
+        --primary-foreground: 0.98 0 0;
+        --secondary: 0.95 0 0;
+        --secondary-foreground: 0.15 0 0;
+        --muted: 0.95 0 0;
+        --muted-foreground: 0.50 0 0;
+        --accent: 0.95 0 0;
+        --accent-foreground: 0.15 0 0;
+        --destructive: 0.62 0.24 27;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.90 0 0;
+        --input: 0.90 0 0;
+        --ring: 0.55 0.18 264;
+        --chart-1: 0.55 0.18 264;
+        --chart-2: 0.65 0.20 142;
+        --chart-3: 0.70 0.19 85;
+        --chart-4: 0.60 0.22 303;
+        --chart-5: 0.75 0.15 45;
+    }
+
+    .dark {
+        /* Cyberpunk dark theme - deep navy/black background */
+        --background: 0.08 0.02 250;
+        --foreground: 0.95 0.01 250;
+        --card: 0.12 0.03 250;
+        --card-foreground: 0.95 0.01 250;
+        --popover: 0.15 0.03 250;
+        --popover-foreground: 0.95 0.01 250;
+        /* Indigo/purple primary gradient */
+        --primary: 0.55 0.18 264;
+        --primary-foreground: 0.98 0 0;
+        --secondary: 0.20 0.03 250;
+        --secondary-foreground: 0.95 0.01 250;
+        --muted: 0.20 0.03 250;
+        --muted-foreground: 0.60 0.02 250;
+        --accent: 0.25 0.04 250;
+        --accent-foreground: 0.95 0.01 250;
+        /* Red for errors */
+        --destructive: 0.62 0.24 27;
+        --destructive-foreground: 0.98 0 0;
+        --border: 1 0 0 / 8%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.55 0.18 264;
+        /* Chart colors - neon accents */
+        --chart-1: 0.55 0.18 264;
+        --chart-2: 0.65 0.20 142;
+        --chart-3: 0.70 0.19 85;
+        --chart-4: 0.60 0.22 303;
+        --chart-5: 0.75 0.15 45;
+        /* Success green */
+        --success: 0.65 0.20 142;
+        --success-foreground: 0.98 0 0;
+        /* Warning yellow */
+        --warning: 0.75 0.15 85;
+        --warning-foreground: 0.15 0 0;
+        /* Info blue */
+        --info: 0.60 0.18 230;
+        --info-foreground: 0.98 0 0;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    }
+}
+
+@layer components {
+    /* Glassmorphism card effect */
+    .glass-card {
+        background-color: oklch(var(--card) / 0.3);
+        backdrop-filter: blur(12px);
+        @apply border border-border;
+    }
+
+    /* Neon glow effect */
+    .neon-glow {
+        box-shadow: 0 0 10px oklch(var(--primary) / 0.5),
+                    0 0 20px oklch(var(--primary) / 0.3),
+                    0 0 30px oklch(var(--primary) / 0.1);
+    }
+
+    /* Pulsing animation for status indicators */
+    .pulse-dot {
+        animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.7;
+            transform: scale(1.1);
+        }
+    }
+
+    /* Skeleton shimmer */
+    .skeleton-shimmer {
+        background: linear-gradient(
+            90deg,
+            oklch(var(--muted)) 0%,
+            oklch(var(--muted) / 0.8) 50%,
+            oklch(var(--muted)) 100%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    /* Toast slide from top */
+    @keyframes toast-slide-in {
+        from {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /* Modal fade + scale */
+    @keyframes modal-fade-in {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Button press effect */
+    .btn-press:active {
+        transform: scale(0.95);
+    }
+
+    /* Gradient text */
+    .gradient-text {
+        background: linear-gradient(135deg, oklch(var(--primary)), oklch(var(--chart-4)));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Terminal font */
+    .font-mono-terminal {
+        font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    }
+}
+
+@layer utilities {
+    /* Custom scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background-color: oklch(var(--muted) / 0.3);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: oklch(var(--muted-foreground) / 0.5);
+        @apply rounded-full;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: oklch(var(--muted-foreground) / 0.7);
+    }
+}

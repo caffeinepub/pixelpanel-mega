@@ -1,0 +1,256 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-pixelpanel-mega-frontend-shell-with-a-dark-cyberpunk-glassmorphism-theme-matching-the-provided-color-palette-background-0a0e17-neon-indigo-purple-primary-gradient-green-success-red-error-etc-and-consistent-typography-spacing-card-styling-shadows-and-animations-across-the-app",
+      "featureTitle": "Implement a PixelPanel MEGA frontend shell with a dark cyberpunk/glassmorphism theme matching the provided color palette (background #0a0e17, neon indigo→purple primary gradient, green success, red error, etc.) and consistent typography, spacing, card styling, shadows, and animations across the app.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-bottom-navigation-with-5-tabs-and-icons-dashboard-console-players-worlds-files-more-support-responsive-layouts-portrait-uses-bottom-nav-landscape-tablet-can-switch-to-side-navigation-and-multi-column-grids",
+      "featureTitle": "Create bottom navigation with 5 tabs and icons: Dashboard, Console, Players, Worlds/Files, More. Support responsive layouts: portrait uses bottom nav; landscape/tablet can switch to side navigation and multi-column grids.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/BottomTabs.tsx",
+        "frontend/src/components/navigation/SideNav.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-authentication-using-internet-identity-and-a-role-based-authorization-layer-in-the-app-admin-vs-non-admin-provide-an-admin-only-section-in-settings-to-grant-revoke-roles-to-principals",
+      "featureTitle": "Implement authentication using Internet Identity and a role-based authorization layer in the app (admin vs. non-admin). Provide an admin-only section in Settings to grant/revoke roles to principals.",
+      "files": [
+        "frontend/src/components/auth/AuthGate.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/pages/settings/SettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-dashboard-tab-implement-the-header-with-pixelpanel-mega-title-connection-status-indicator-pulsing-dot-notification-bell-ui-and-theme-toggle-ui-add-server-control-cards-start-stop-restart-quick-action-chips-force-kill-maintenance-mode-save-world",
+      "featureTitle": "Dashboard tab: implement the header with PixelPanel MEGA title, connection/status indicator (pulsing dot), notification bell UI, and theme toggle UI. Add server control cards (START/STOP/RESTART + quick action chips: Force Kill, Maintenance Mode, Save World).",
+      "files": [
+        "frontend/src/pages/dashboard/DashboardHeader.tsx",
+        "frontend/src/pages/dashboard/DashboardPage.tsx",
+        "frontend/src/pages/dashboard/ServerControlCards.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-dashboard-tab-implement-the-12-card-statistics-grid-and-disk-usage-visualization-stats-must-include-online-players-with-live-list-tps-cpu-memory-used-total-disk-used-total-uptime-crash-counter-peak-players-today-all-time-restart-count-world-size-network-transferred-active-connections-disk-usage-must-render-folder-progress-bars-with-green-yellow-red-thresholds",
+      "featureTitle": "Dashboard tab: implement the 12-card statistics grid and disk-usage visualization. Stats must include: online players (with live list), TPS, CPU %, memory used/total, disk used/total, uptime, crash counter, peak players (today & all-time), restart count, world size, network transferred, active connections. Disk usage must render folder progress bars with green/yellow/red thresholds.",
+      "files": [
+        "frontend/src/pages/dashboard/DiskUsageBars.tsx",
+        "frontend/src/pages/dashboard/StatsGrid.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-dashboard-tab-implement-4-performance-charts-tps-line-capped-at-20-memory-area-cpu-line-player-count-bar-with-animated-drawing-on-load-use-backend-provided-time-series-or-synthesized-series-that-updates-over-time",
+      "featureTitle": "Dashboard tab: implement 4 performance charts (TPS line capped at 20, Memory area, CPU line, Player count bar) with animated drawing on load. Use backend-provided time series (or synthesized series) that updates over time.",
+      "files": [
+        "frontend/src/pages/dashboard/PerformanceCharts.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-console-tab-implement-a-terminal-style-live-log-viewer-with-color-coded-lines-errors-red-warnings-yellow-info-blue-chat-white-auto-scroll-with-tap-to-pause-resume-command-input-with-send-button-last-50-command-history-dropdown-and-quick-command-buttons-say-kick-ban-op-deop-whitelist-save-all-stop",
+      "featureTitle": "Console tab: implement a terminal-style live log viewer with color-coded lines (errors red, warnings yellow, info blue, chat white), auto-scroll with tap-to-pause/resume, command input with Send button, last-50 command history dropdown, and quick command buttons (say, kick, ban, op, deop, whitelist, save-all, stop).",
+      "files": [
+        "frontend/src/pages/console/ConsolePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-players-tab-implement-online-player-cards-with-avatar-placeholders-colored-circles-with-initials-status-online-afk-ping-indicator-and-actions-kick-ban-message-provide-a-player-detail-modal-with-key-stats-and-admin-quick-actions-heal-feed-clear-inventory-teleport-gamemode-as-backend-modeled-actions",
+      "featureTitle": "Players tab: implement online player cards with avatar placeholders (colored circles with initials), status (online/AFK), ping indicator, and actions (Kick, Ban, Message). Provide a player detail modal with key stats and admin quick actions (heal/feed/clear inventory/teleport/gamemode) as backend-modeled actions.",
+      "files": [
+        "frontend/src/pages/players/PlayersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-worlds-files-tab-implement-world-management-list-cards-with-preview-placeholder-active-world-indicator-and-world-actions-backup-rename-delete-implement-world-controls-ui-for-time-weather-difficulty-and-a-set-of-gamerule-toggles-actions-must-call-backend-methods-that-persist-selected-values",
+      "featureTitle": "Worlds/Files tab: implement world management list (cards with preview placeholder), active world indicator, and world actions (backup, rename, delete). Implement world controls UI for time/weather/difficulty and a set of gamerule toggles; actions must call backend methods that persist selected values.",
+      "files": [
+        "frontend/src/pages/worlds/WorldsFilesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-more-tab-implement-plugins-and-backups-sections-as-sub-pages-or-nested-tabs-plugins-list-installed-plugins-with-enable-disable-and-delete-backups-list-backups-with-type-color-coding-and-actions-restore-download-delete-create-backup-form-with-type-selection-and-optional-exclude-patterns",
+      "featureTitle": "More tab: implement Plugins and Backups sections (as sub-pages or nested tabs). Plugins: list installed plugins with enable/disable and delete; Backups: list backups with type color coding and actions restore/download/delete; Create backup form with type selection and optional exclude patterns.",
+      "files": [
+        "frontend/src/pages/more/BackupsPage.tsx",
+        "frontend/src/pages/more/MorePage.tsx",
+        "frontend/src/pages/more/PluginsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-more-tab-implement-scheduled-tasks-crud-create-edit-delete-toggle-with-task-types-restart-backup-stop-save-broadcast-command-schedule-input-support-a-simple-human-readable-interval-selector-at-minimum-and-display-last-run-next-run-fields",
+      "featureTitle": "More tab: implement Scheduled Tasks CRUD (create/edit/delete/toggle) with task types (restart/backup/stop/save/broadcast/command), schedule input (support a simple human-readable interval selector at minimum), and display last run / next run fields.",
+      "files": [
+        "frontend/src/pages/more/ScheduledTasksPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-rules-announcements-reports-modules-mvp-rules-crud-with-categories-and-severity-indicators-announcements-crud-with-type-info-warning-alert-event-and-optional-scheduled-time-reports-submission-with-evidence-attachment-stored-as-canister-asset-blob-reference-and-admin-workflow-to-mark-resolved-dismissed",
+      "featureTitle": "Implement Rules & Announcements + Reports modules (MVP): Rules CRUD with categories and severity indicators; Announcements CRUD with type (info/warning/alert/event) and optional scheduled time; Reports submission with evidence attachment stored as canister asset/blob reference and admin workflow to mark resolved/dismissed.",
+      "files": [
+        "frontend/src/pages/more/ReportsPage.tsx",
+        "frontend/src/pages/more/RulesAnnouncementsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

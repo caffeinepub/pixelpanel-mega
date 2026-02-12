@@ -1,0 +1,377 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T04:04:16.625Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 16,
+    "implemented": 12,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement a PixelPanel MEGA frontend shell with a dark cyberpunk/glassmorphism theme matching the provided color palette (background #0a0e17, neon indigo→purple primary gradient, green success, red error, etc.) and consistent typography, spacing, card styling, shadows, and animations across the app.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/ui/README.md",
+          "frontend/src/components/feedback/AppToaster.tsx",
+          "frontend/src/components/feedback/Skeletons.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Players tab: implement online player cards with avatar placeholders (colored circles with initials), status (online/AFK), ping indicator, and actions (Kick, Ban, Message). Provide a player detail modal with key stats and admin quick actions (heal/feed/clear inventory/teleport/gamemode) as backend-modeled actions.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/players/PlayersPage.tsx",
+          "frontend/src/pages/players/PlayerCard.tsx",
+          "frontend/src/pages/players/PlayerDetailModal.tsx",
+          "frontend/src/hooks/usePlayerActions.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/players/PlayersPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Worlds/Files tab: implement world management list (cards with preview placeholder), active world indicator, and world actions (backup, rename, delete). Implement world controls UI for time/weather/difficulty and a set of gamerule toggles; actions must call backend methods that persist selected values.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/worlds/WorldsFilesPage.tsx",
+          "frontend/src/pages/worlds/WorldCard.tsx",
+          "frontend/src/pages/worlds/WorldControlsPanel.tsx",
+          "frontend/src/hooks/useWorlds.ts",
+          "frontend/public/assets/generated/world-placeholder.dim_800x450.png"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/worlds/WorldsFilesPage.tsx",
+          "frontend/public/assets/generated/world-placeholder.dim_800x450.png"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Worlds/Files tab: implement a virtual file manager backed by Motoko storage (not device filesystem): folder tree navigation with breadcrumbs, file icons by type, open/view, create folder, rename, delete, and a text editor with syntax highlighting for YAML/JSON/Properties/TXT, line numbers, word wrap toggle, and a warning prompt for files larger than 5MB (do not load the entire file into the editor by default).",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/files/FileManager.tsx",
+          "frontend/src/pages/files/FileBreadcrumbs.tsx",
+          "frontend/src/pages/files/FileContextMenu.tsx",
+          "frontend/src/pages/files/TextFileEditor.tsx",
+          "frontend/src/hooks/useFiles.ts",
+          "frontend/src/utils/fileTypes.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "More tab: implement Plugins and Backups sections (as sub-pages or nested tabs). Plugins: list installed plugins with enable/disable and delete; Backups: list backups with type color coding and actions restore/download/delete; Create backup form with type selection and optional exclude patterns.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/more/MorePage.tsx",
+          "frontend/src/pages/more/PluginsPage.tsx",
+          "frontend/src/pages/more/BackupsPage.tsx",
+          "frontend/src/pages/more/CreateBackupForm.tsx",
+          "frontend/src/hooks/usePluginsAndBackups.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/more/MorePage.tsx",
+          "frontend/src/pages/more/PluginsPage.tsx",
+          "frontend/src/pages/more/BackupsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "More tab: implement Scheduled Tasks CRUD (create/edit/delete/toggle) with task types (restart/backup/stop/save/broadcast/command), schedule input (support a simple human-readable interval selector at minimum), and display last run / next run fields.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/more/ScheduledTasksPage.tsx",
+          "frontend/src/pages/more/ScheduledTaskEditorDialog.tsx",
+          "frontend/src/hooks/useScheduledTasks.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/more/ScheduledTasksPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement Rules & Announcements + Reports modules (MVP): Rules CRUD with categories and severity indicators; Announcements CRUD with type (info/warning/alert/event) and optional scheduled time; Reports submission with evidence attachment stored as canister asset/blob reference and admin workflow to mark resolved/dismissed.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/more/RulesAnnouncementsPage.tsx",
+          "frontend/src/pages/more/ReportsPage.tsx",
+          "frontend/src/pages/more/RuleEditorDialog.tsx",
+          "frontend/src/pages/more/AnnouncementEditorDialog.tsx",
+          "frontend/src/pages/more/ReportSubmissionForm.tsx",
+          "frontend/src/hooks/useRulesAnnouncementsReports.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/more/RulesAnnouncementsPage.tsx",
+          "frontend/src/pages/more/ReportsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Implement Settings pages (MVP): server.properties editor UI with typed inputs (toggle/number/text) and categories, MOTD editor with & color code preview, and app settings (theme dark/light/auto, notification preferences placeholders, cache clear, export/import settings as JSON).",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/settings/ServerPropertiesEditor.tsx",
+          "frontend/src/pages/settings/MotdEditor.tsx",
+          "frontend/src/pages/settings/AppSettingsSection.tsx",
+          "frontend/src/hooks/useSettings.ts",
+          "frontend/src/utils/theme.ts",
+          "frontend/src/utils/downloads.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create bottom navigation with 5 tabs and icons: Dashboard, Console, Players, Worlds/Files, More. Support responsive layouts: portrait uses bottom nav; landscape/tablet can switch to side navigation and multi-column grids.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/navigation/BottomTabs.tsx",
+          "frontend/src/components/navigation/SideNav.tsx",
+          "frontend/public/assets/generated/tab-icons-sprite.dim_1024x256.png"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/navigation/BottomTabs.tsx",
+          "frontend/src/components/navigation/SideNav.tsx",
+          "frontend/public/assets/generated/tab-icons-sprite.dim_1024x256.png"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement authentication using Internet Identity and a role-based authorization layer in the app (admin vs. non-admin). Provide an admin-only section in Settings to grant/revoke roles to principals.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/AuthGate.tsx",
+          "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "frontend/src/hooks/useAuthz.ts",
+          "frontend/src/pages/settings/AdminRoleManagementSection.tsx",
+          "frontend/src/pages/settings/SettingsPage.tsx",
+          "frontend/src/components/auth/AccessDeniedScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/AuthGate.tsx",
+          "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "frontend/src/pages/settings/SettingsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Build a Motoko backend API that models a Minecraft server control surface (server status, lifecycle actions, command execution, logs, chat, players, worlds, plugins, backups, scheduled tasks, economy, rules/announcements, reports, audit log, settings). Use stable storage for persistence and expose query/update methods suitable for React Query polling.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Dashboard tab: implement the header with PixelPanel MEGA title, connection/status indicator (pulsing dot), notification bell UI, and theme toggle UI. Add server control cards (START/STOP/RESTART + quick action chips: Force Kill, Maintenance Mode, Save World).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/dashboard/DashboardPage.tsx",
+          "frontend/src/pages/dashboard/DashboardHeader.tsx",
+          "frontend/src/pages/dashboard/ServerControlCards.tsx",
+          "frontend/src/hooks/useServer.ts",
+          "frontend/public/assets/generated/dashboard-banner.dim_1600x500.png",
+          "frontend/public/assets/generated/pixelpanel-mega-logo.dim_1024x1024.png"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/DashboardPage.tsx",
+          "frontend/src/pages/dashboard/DashboardHeader.tsx",
+          "frontend/src/pages/dashboard/ServerControlCards.tsx",
+          "frontend/public/assets/generated/dashboard-banner.dim_1600x500.png",
+          "frontend/public/assets/generated/pixelpanel-mega-logo.dim_1024x1024.png"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Dashboard tab: implement the 12-card statistics grid and disk-usage visualization. Stats must include: online players (with live list), TPS, CPU %, memory used/total, disk used/total, uptime, crash counter, peak players (today & all-time), restart count, world size, network transferred, active connections. Disk usage must render folder progress bars with green/yellow/red thresholds.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/dashboard/StatsGrid.tsx",
+          "frontend/src/pages/dashboard/DiskUsageBars.tsx",
+          "frontend/src/hooks/usePlayers.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/StatsGrid.tsx",
+          "frontend/src/pages/dashboard/DiskUsageBars.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Dashboard tab: implement 4 performance charts (TPS line capped at 20, Memory area, CPU line, Player count bar) with animated drawing on load. Use backend-provided time series (or synthesized series) that updates over time.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/dashboard/PerformanceCharts.tsx",
+          "frontend/src/components/charts/CanvasChart.tsx",
+          "frontend/src/hooks/usePerformance.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/dashboard/PerformanceCharts.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Console tab: implement a terminal-style live log viewer with color-coded lines (errors red, warnings yellow, info blue, chat white), auto-scroll with tap-to-pause/resume, command input with Send button, last-50 command history dropdown, and quick command buttons (say, kick, ban, op, deop, whitelist, save-all, stop).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/console/ConsolePage.tsx",
+          "frontend/src/pages/console/TerminalLogViewer.tsx",
+          "frontend/src/pages/console/CommandComposer.tsx",
+          "frontend/src/hooks/useConsole.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/console/ConsolePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Console tab: implement log search with a search bar, regex toggle (client-side), filters (All, Errors, Warnings, Chat, Commands), and highlighted matches with surrounding context. Provide export options: download console text as a file and copy-to-clipboard.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/console/ConsoleSearchAndExport.tsx",
+          "frontend/src/utils/logSearch.ts"
+        ],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/dashboard-banner.dim_1600x500.png",
+    "frontend/public/assets/generated/pixelpanel-mega-logo.dim_1024x1024.png",
+    "frontend/public/assets/generated/tab-icons-sprite.dim_1024x256.png",
+    "frontend/public/assets/generated/world-placeholder.dim_800x450.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/navigation/BottomTabs.tsx",
+    "frontend/src/components/navigation/SideNav.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/console/ConsolePage.tsx",
+    "frontend/src/pages/dashboard/DashboardHeader.tsx",
+    "frontend/src/pages/dashboard/DashboardPage.tsx",
+    "frontend/src/pages/dashboard/DiskUsageBars.tsx",
+    "frontend/src/pages/dashboard/PerformanceCharts.tsx",
+    "frontend/src/pages/dashboard/ServerControlCards.tsx",
+    "frontend/src/pages/dashboard/StatsGrid.tsx",
+    "frontend/src/pages/more/BackupsPage.tsx",
+    "frontend/src/pages/more/MorePage.tsx",
+    "frontend/src/pages/more/PluginsPage.tsx",
+    "frontend/src/pages/more/ReportsPage.tsx",
+    "frontend/src/pages/more/RulesAnnouncementsPage.tsx",
+    "frontend/src/pages/more/ScheduledTasksPage.tsx",
+    "frontend/src/pages/players/PlayersPage.tsx",
+    "frontend/src/pages/settings/SettingsPage.tsx",
+    "frontend/src/pages/worlds/WorldsFilesPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
